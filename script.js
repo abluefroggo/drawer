@@ -1,4 +1,5 @@
 // 1. grab the glass from the page
+const stage = document.querySelector(".stage");
 const glass = document.querySelector('.magnifying-glass');
 const froggos = document.querySelectorAll(".object");
 
@@ -35,10 +36,13 @@ document.onkeydown = function (event) {
     // d. move: put the glass at the new position
     glass.style.left = x - 10 + 'px';
     glass.style.top = y - 10 + 'px';
+    
+    stage.className = "stage";
 
     for(const frog of froggos){
         if (x === frog.offsetLeft && y === frog.offsetTop){
             frog.classList.add("big");
+            stage.classList.add("open-" + frog.id);
         } else{
             frog.classList.remove("big");
         }
